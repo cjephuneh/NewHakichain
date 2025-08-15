@@ -6,7 +6,6 @@ import { fetchBountyById } from '../services/mockData';
 import { MilestonesList } from '../components/bounties/MilestonesList';
 import { Bounty } from '../types';
 import { useAuth } from '../hooks/useAuth';
-import { useWallet } from '../hooks/useWallet';
 
 export const BountyDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -16,7 +15,6 @@ export const BountyDetails = () => {
   const [donationAmount, setDonationAmount] = useState('');
   const [currency, setCurrency] = useState('USD');
   const { isAuthenticated, userRole } = useAuth();
-  const { isConnected, connectWallet } = useWallet();
   const [showMpesaModal, setShowMpesaModal] = useState(false);
   const [mpesaNumber, setMpesaNumber] = useState('');
 
@@ -136,10 +134,7 @@ export const BountyDetails = () => {
   };
 
   const handleDonate = () => {
-    if (!isConnected) {
-      connectWallet();
-      return;
-    }
+
 
     if (!donationAmount || parseFloat(donationAmount) <= 0) {
       alert('Please enter a valid donation amount');
