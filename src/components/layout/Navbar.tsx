@@ -12,7 +12,6 @@ interface NavbarProps {
 export const Navbar = ({ scrolled }: NavbarProps) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { isAuthenticated, user, logout } = useAuth();
-  const { isConnected, walletAddress, connectWallet, disconnectWallet } = useWallet();
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -153,29 +152,20 @@ export const Navbar = ({ scrolled }: NavbarProps) => {
               ))}
               
               <div className="pt-4 border-t border-gray-200 space-y-4">
-                {!isConnected ? (
                   <button 
-                    onClick={() => {
-                      connectWallet();
-                      setMobileMenuOpen(false);
-                    }}
+                   
                     className="btn btn-outline w-full flex items-center justify-center space-x-1"
                   >
                     <Wallet className="w-4 h-4" />
                     <span>Connect Wallet</span>
                   </button>
-                ) : (
                   <button 
-                    onClick={() => {
-                      disconnectWallet();
-                      setMobileMenuOpen(false);
-                    }}
+                   
                     className="btn btn-outline w-full flex items-center justify-center space-x-1"
                   >
                     <Wallet className="w-4 h-4" />
-                    <span className="truncate">{walletAddress?.substring(0, 6)}...{walletAddress?.substring(walletAddress.length - 4)}</span>
                   </button>
-                )}
+                )
 
                 {!isAuthenticated ? (
                   <Link 
